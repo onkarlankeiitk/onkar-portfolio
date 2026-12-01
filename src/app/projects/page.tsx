@@ -115,10 +115,10 @@ function BentoTall({ project }: { project: Project }) {
 }
 
 // Cell 2: wide split — text left, image right inset (cols 2–3, row 1)
-function BentoWide({ project }: { project: Project }) {
+function BentoWide({ project, className = 'bento-cell-wide' }: { project: Project; className?: string }) {
   const [hovered, setHovered] = useState(false)
   return (
-    <Link href={project.directPath} className="bento-cell-wide"
+    <Link href={project.directPath} className={className}
       style={{ display: 'grid', gridTemplateColumns: '1fr 1.5fr', background: BC.bg, border: `1px solid ${BC.border}`, borderRadius: '14px', overflow: 'hidden', textDecoration: 'none', cursor: 'pointer', position: 'relative' }}
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
     >
@@ -138,6 +138,38 @@ function BentoWide({ project }: { project: Project }) {
           <img src={project.banner} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.04)' : 'scale(1)', transition: 'transform 0.6s cubic-bezier(0.22,1,0.36,1)' }} />
         </div>
       </div>
+      <BentoOverlay project={project} visible={hovered} />
+    </Link>
+  )
+}
+
+// Triple card — banner (16:9) + two extra images (4:3 each) + meta
+function BentoTriple({ project }: { project: Project }) {
+  const [hovered, setHovered] = useState(false)
+  const isExternal = project.directPath.startsWith('http')
+  return (
+    <Link
+      href={project.directPath}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noreferrer' : undefined}
+      style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '14px', background: BC.bg, border: `1px solid ${BC.border}`, borderRadius: '14px', textDecoration: 'none', cursor: 'pointer', position: 'relative', overflow: 'hidden' }}
+      onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
+    >
+      {/* Banner — 16:9 */}
+      <div style={{ borderRadius: '8px', overflow: 'hidden', aspectRatio: '16/9' }}>
+        <img src={project.banner} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: hovered ? 'scale(1.04)' : 'scale(1)', transition: 'transform 0.6s cubic-bezier(0.22,1,0.36,1)' }} />
+      </div>
+      {/* Two extra images — 4:3 each */}
+      {project.extraImages && (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+          {project.extraImages.map((src, i) => (
+            <div key={i} style={{ borderRadius: '6px', overflow: 'hidden', aspectRatio: '4/3' }}>
+              <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            </div>
+          ))}
+        </div>
+      )}
+      <BentoMeta project={project} />
       <BentoOverlay project={project} visible={hovered} />
     </Link>
   )
@@ -248,12 +280,12 @@ function WebflowCard({ site }: { site: typeof webflowSites[0] }) {
       href={site.url}
       target="_blank"
       rel="noreferrer"
-      style={{ borderRadius: '8px', overflow: 'hidden', border: `1px solid ${hovered ? '#333' : '#1a1a1a'}`, transition: 'border-color 0.2s', display: 'block', textDecoration: 'none', cursor: 'pointer' }}
+      style={{ borderRadius: '8px', overflow: 'hidden', border: `1px solid ${hovered ? '#333' : '#1a1a1a'}`, transition: 'border-color 0.2s', display: 'flex', flexDirection: 'column', height: '100%', textDecoration: 'none', cursor: 'pointer' }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       {/* Browser chrome */}
-      <div style={{ background: '#111', borderBottom: '1px solid #1a1a1a', padding: '8px 12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <div style={{ background: '#111', borderBottom: '1px solid #1a1a1a', padding: '8px 12px', display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
         <div style={{ display: 'flex', gap: '5px' }}>
           {['#ff5f57', '#febc2e', '#28c840'].map(c => (
             <div key={c} style={{ width: '8px', height: '8px', borderRadius: '50%', background: c, opacity: 0.8 }} />
@@ -266,12 +298,12 @@ function WebflowCard({ site }: { site: typeof webflowSites[0] }) {
         </div>
       </div>
       {/* iframe preview */}
-      <div style={{ position: 'relative', height: '280px', overflow: 'hidden', background: '#0a0a0a' }}>
+      <div style={{ position: 'relative', height: '260px', overflow: 'hidden', background: '#0a0a0a' }}>
         <iframe
           src={site.url}
           title={site.name}
           loading="lazy"
-          style={{ width: '200%', height: '560px', border: 'none', transform: 'scale(0.5)', transformOrigin: 'top left', pointerEvents: 'none' }}
+          style={{ width: '200%', height: '520px', border: 'none', transform: 'scale(0.5)', transformOrigin: 'top left', pointerEvents: 'none' }}
         />
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.08)', transition: 'opacity 0.3s', opacity: hovered ? 0 : 1 }} />
       </div>
@@ -424,14 +456,16 @@ export default function ProjectsPage() {
         .bento-grid {
           display: grid;
           grid-template-columns: 1fr 1fr 1fr;
-          grid-template-rows: 360px 320px;
+          grid-template-rows: 360px 320px 260px;
           gap: 12px;
         }
-        .bento-cell-tall { grid-column: 1; grid-row: 1 / 3; }
-        .bento-cell-wide { grid-column: 2 / 4; grid-row: 1; }
-        .bento-cell-stat { grid-column: 2; grid-row: 2; }
-        .bento-cell-img  { grid-column: 3; grid-row: 2; }
+        .bento-cell-tall  { grid-column: 1; grid-row: 1 / 3; }
+        .bento-cell-wide  { grid-column: 2 / 4; grid-row: 1; }
+        .bento-cell-stat  { grid-column: 2; grid-row: 2; }
+        .bento-cell-img   { grid-column: 3; grid-row: 2; }
+        .bento-cell-fifth { grid-column: 1 / 4; grid-row: 3; }
 
+        .bento-archive-cell { /* auto-placed in 2-col grid — no explicit grid-column needed */ }
         .behance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
         .webflow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 
@@ -440,12 +474,13 @@ export default function ProjectsPage() {
           .arch-card-grid { grid-template-columns: repeat(2, 1fr); }
           .bento-grid {
             grid-template-columns: 1fr 1fr;
-            grid-template-rows: 300px 280px 280px;
+            grid-template-rows: 300px 280px 280px 260px;
           }
-          .bento-cell-tall { grid-column: 1; grid-row: 1 / 3; }
-          .bento-cell-wide { grid-column: 2; grid-row: 1; }
-          .bento-cell-stat { grid-column: 2; grid-row: 2; }
-          .bento-cell-img  { grid-column: 1 / 3; grid-row: 3; }
+          .bento-cell-tall  { grid-column: 1; grid-row: 1 / 3; }
+          .bento-cell-wide  { grid-column: 2; grid-row: 1; }
+          .bento-cell-stat  { grid-column: 2; grid-row: 2; }
+          .bento-cell-img   { grid-column: 1 / 3; grid-row: 3; }
+          .bento-cell-fifth { grid-column: 1 / 3; grid-row: 4; }
           .behance-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 640px) {
@@ -453,12 +488,13 @@ export default function ProjectsPage() {
           .arch-card-grid { grid-template-columns: 1fr; }
           .bento-grid {
             grid-template-columns: 1fr;
-            grid-template-rows: 320px 300px 260px 300px;
+            grid-template-rows: 320px 300px 260px 300px 260px;
           }
-          .bento-cell-tall { grid-column: 1; grid-row: 1; }
-          .bento-cell-wide { grid-column: 1; grid-row: 2; }
-          .bento-cell-stat { grid-column: 1; grid-row: 3; }
-          .bento-cell-img  { grid-column: 1; grid-row: 4; }
+          .bento-cell-tall  { grid-column: 1; grid-row: 1; }
+          .bento-cell-wide  { grid-column: 1; grid-row: 2; }
+          .bento-cell-stat  { grid-column: 1; grid-row: 3; }
+          .bento-cell-img   { grid-column: 1; grid-row: 4; }
+          .bento-cell-fifth { grid-column: 1; grid-row: 5; }
           .behance-grid { grid-template-columns: repeat(2, 1fr); }
           .webflow-grid { grid-template-columns: 1fr; }
         }
@@ -492,6 +528,7 @@ export default function ProjectsPage() {
           <BentoWide   project={projects[1]} />
           <BentoSquare project={projects[2]} className="bento-cell-stat" />
           <BentoSquare project={projects[3]} className="bento-cell-img" />
+          {/* TEMP HIDDEN: <BentoWide   project={projects[4]} className="bento-cell-fifth" /> */}
         </div>
       </section>
 
@@ -506,8 +543,18 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* ── 04 Behance archive ── */}
-      <section className="proj-section" style={{ paddingTop: '64px', background: T.dark, paddingBottom: '80px' }}>
+      {/* TEMP HIDDEN — Earlier Work
+      <section className="proj-section" style={{ paddingTop: '64px', background: T.dark }}>
+        <SectionHeader kicker="2020 Archive" title="Earlier Work" index="04/" dark />
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+          <BentoTriple project={projects[5]} />
+          <BentoTriple project={projects[6]} />
+        </div>
+      </section>
+      */}
+
+      {/* HIDDEN — Behance archive section */}
+      {/* <section className="proj-section" style={{ paddingTop: '64px', background: T.dark, paddingBottom: '80px' }}>
         <SectionHeader kicker="Archive" title="Previous Work: Portfolio 2020" index="04/" dark />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
           {behanceProjects.map((project, i) => (
@@ -526,7 +573,7 @@ export default function ProjectsPage() {
             View on Behance →
           </a>
         </div>
-      </section>
+      </section> */}
 
       {/* TEMPORARILY HIDDEN — Beyond Pixels / Arch + Industrial section */}
       {/* Divider */}

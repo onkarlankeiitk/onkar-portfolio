@@ -1134,7 +1134,7 @@ function HeroSection() {
           zIndex: 0,
           width: '100%',
           minHeight: '100svh',
-          background: '#ffffff',
+          background: '#F4F3EF',
           padding: '72px 24px 48px',
           boxSizing: 'border-box',
           overflow: 'hidden',
@@ -1146,37 +1146,37 @@ function HeroSection() {
         {/* Ghost PORTFOLIO — background text */}
         <div aria-hidden style={{
           position: 'absolute', right: -20, top: '15%',
-          fontFamily: HELV, fontSize: 72, fontWeight: 400,
-          color: '#f0f0f0', lineHeight: 'normal',
+          fontFamily: HELV, fontSize: 37, fontWeight: 400,
+          color: '#E9DFDC', lineHeight: 1.05,
           pointerEvents: 'none', userSelect: 'none', zIndex: 0,
         }}>
-          PORTFOLIO
+          {['PO','RT','FO','LI','O'].map(pair => <div key={pair}>{pair}</div>)}
         </div>
 
         {/* Badge */}
         <div style={{ position: 'relative', zIndex: 6 }}>
           <motion.div
-            initial={{ rotateY: -85, height: 3 }}
-            animate={{ rotateY: 0, height: 54 }}
+            initial={{ rotateY: -85, height: 2 }}
+            animate={{ rotateY: 0, height: 38 }}
             transition={{
               rotateY: { duration: 0.975, ease: [0.22, 1, 0.36, 1] },
               height:   { duration: 0.675, ease: [0.22, 1, 0.36, 1], delay: 0.75 },
             }}
             style={{
-              width: 180, background: HERO_ACCENT, overflow: 'hidden',
+              width: 126, background: HERO_ACCENT, overflow: 'hidden',
               display: 'flex', flexDirection: 'column', justifyContent: 'center',
-              padding: '8px 14px',
-              clipPath: 'polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%)',
+              padding: '6px 10px',
+              clipPath: 'polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%)',
               transformOrigin: 'left center',
             }}
           >
             <motion.div
               initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               transition={{ duration: 0.45, delay: 1.32 }}
-              style={{ fontFamily: SPACE_MONO, fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', lineHeight: 1.7, whiteSpace: 'nowrap' }}
+              style={{ fontFamily: SPACE_MONO, fontSize: 8, letterSpacing: '0.08em', textTransform: 'uppercase', lineHeight: 1.7, whiteSpace: 'nowrap' }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 5, color: '#333333' }}>
-                <span style={{ display: 'inline-block', width: 5, height: 5, background: '#333333', flexShrink: 0, borderRadius: '50%', animation: 'dotBlink 1s step-end infinite' }} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#333333' }}>
+                <span style={{ display: 'inline-block', width: 4, height: 4, background: '#333333', flexShrink: 0, borderRadius: '50%', animation: 'dotBlink 1s step-end infinite' }} />
                 Portfolio — 2026
               </div>
               <div style={{ color: '#EAEAEA' }}>Est. 2020 / 6+ Years</div>
@@ -1190,22 +1190,37 @@ function HeroSection() {
             <motion.h1
               {...pop(showHeadline)}
               style={{
-                fontFamily: "'DynaPuff', cursive", fontSize: 'clamp(44px, 11vw, 64px)',
-                fontWeight: 400, lineHeight: 1.0, color: '#3A4450',
+                fontFamily: "'Bree Serif', serif", fontSize: 'clamp(32px, 8vw, 48px)',
+                fontWeight: 400, lineHeight: 1.1, color: '#404040',
                 margin: 0,
               }}
             >
-              Hello!
+              Onkar Lanke
             </motion.h1>
+            {/* Orange strip + taglines — mobile */}
+            <motion.div
+              {...pop(showWelcome)}
+              style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 10 }}
+            >
+              <div style={{ width: 7, height: 52, background: HERO_ACCENT, borderRadius: 2, flexShrink: 0, marginTop: 2 }} />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                <span style={{ fontFamily: HELV, fontSize: 17, fontWeight: 400, color: '#606C78', lineHeight: 1.4 }}>
+                  From whiteboard to shippable products.
+                </span>
+                <span style={{ fontFamily: HELV, fontSize: 17, fontWeight: 400, color: '#606C78', lineHeight: 1.4 }}>
+                  B2B SaaS. No code + AI &amp; Agentic development.
+                </span>
+              </div>
+            </motion.div>
             <motion.p
               {...pop(showWelcome)}
               style={{
-                fontFamily: GRENZE, fontSize: 'clamp(18px, 5vw, 26px)', fontWeight: 300,
-                lineHeight: 1.1, color: '#606C78',
-                margin: 0,
+                fontFamily: HELV, fontSize: 'clamp(10px, 2.5vw, 14px)', fontWeight: 400,
+                letterSpacing: '0.13em', textTransform: 'uppercase', lineHeight: 1.3, color: '#606C78',
+                margin: 0, marginTop: 6,
               }}
             >
-              WELCOME.
+              Product Experience Designer
             </motion.p>
           </div>
           <motion.div
@@ -1216,7 +1231,7 @@ function HeroSection() {
             }}
           >
             <img
-              src="/hero/me.png" alt="Onkar"
+              src="/hero/me-avatar.png" alt="Onkar"
               style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover', objectPosition: 'top center' }}
             />
           </motion.div>
@@ -1254,7 +1269,7 @@ function HeroSection() {
           >
             <img src="/icons/figma-icon.png" alt="Design" style={{ width: 36, height: 36, objectFit: 'contain', flexShrink: 0 }} />
             <p style={{ fontFamily: SPACE_MONO, fontSize: 11, color: '#1A2028', margin: 0, lineHeight: 1.5 }}>
-              Product Designer · Researcher · 3D artist · Mech. Engineer
+              Product Designer · Researcher · Data + 3D Visualizer · Concept Artist
             </p>
           </div>
 
@@ -1309,45 +1324,45 @@ function HeroSection() {
         top: 0, left: 0,
         width: `${HERO_W}px`,
         height: `${HERO_H}px`,
-        background: '#ffffff',
+        background: '#F4F3EF',
         transformOrigin: 'top left',
         transform: `scale(${scale})`,
       }}>
 
         {/* Ghost PORTFOLIO — behind everything */}
         <div aria-hidden style={{
-          position: 'absolute', left: 110, top: 163, width: 251,
-          fontFamily: HELV, fontSize: 150, fontWeight: 400,
-          color: '#f0f0f0', lineHeight: 'normal', wordBreak: 'break-all',
+          position: 'absolute', left: 110, top: 139,
+          fontFamily: HELV, fontSize: 96, fontWeight: 400,
+          color: '#E9DFDC', lineHeight: 1.05,
           pointerEvents: 'none', userSelect: 'none', zIndex: 0,
         }}>
-          PORTFOLIO
+          {['PO','RT','FO','LI','O'].map(pair => <div key={pair}>{pair}</div>)}
         </div>
 
         {/* ── Phase 1: Badge (immediate) ── */}
-        <div style={{ position: 'absolute', left: 119, top: 76, perspective: 600, zIndex: 6 }}>
+        <div style={{ position: 'absolute', left: 119, top: 5, perspective: 600, zIndex: 6 }}>
           <motion.div
             initial={{ rotateY: -85, height: 3 }}
-            animate={{ rotateY: 0, height: 69 }}
+            animate={{ rotateY: 0, height: 90 }}
             transition={{
               rotateY: { duration: 0.975, ease: [0.22, 1, 0.36, 1] },
               height:   { duration: 0.675, ease: [0.22, 1, 0.36, 1], delay: 0.75 },
             }}
             style={{
-              width: 232, background: HERO_ACCENT, overflow: 'hidden',
+              width: 302, background: HERO_ACCENT, overflow: 'hidden',
               display: 'flex', flexDirection: 'column', justifyContent: 'center',
-              padding: '10px 16px',
-              clipPath: 'polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%)',
+              padding: '13px 21px',
+              clipPath: 'polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%)',
               transformOrigin: 'left center',
             }}
           >
             <motion.div
               initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               transition={{ duration: 0.45, delay: 1.32 }}
-              style={{ fontFamily: SPACE_MONO, fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', lineHeight: 1.7, whiteSpace: 'nowrap' }}
+              style={{ fontFamily: SPACE_MONO, fontSize: 17, letterSpacing: '0.08em', textTransform: 'uppercase', lineHeight: 1.7, whiteSpace: 'nowrap' }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#333333' }}>
-                <span style={{ display: 'inline-block', width: 6, height: 6, background: '#333333', flexShrink: 0, borderRadius: '50%', animation: 'dotBlink 1s step-end infinite' }} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#333333' }}>
+                <span style={{ display: 'inline-block', width: 8, height: 8, background: '#333333', flexShrink: 0, borderRadius: '50%', animation: 'dotBlink 1s step-end infinite' }} />
                 Portfolio — 2026
               </div>
               <div style={{ color: '#EAEAEA' }}>Est. 2020 / 6+ Years</div>
@@ -1359,27 +1374,46 @@ function HeroSection() {
         <motion.h1
           {...pop(showHeadline)}
           style={{
-            position: 'absolute', left: 110, top: 444, width: 806,
-            fontFamily: "'DynaPuff', cursive", fontSize: 150, fontWeight: 400,
-            lineHeight: '150px', letterSpacing: 0, color: '#3A4450',
+            position: 'absolute', left: 110, top: 618, width: 806,
+            fontFamily: "'Bree Serif', serif", fontSize: 80, fontWeight: 400,
+            lineHeight: '80px', letterSpacing: 0, color: '#404040',
             margin: 0, zIndex: 6,
           }}
         >
-          Hello!
+          Onkar Lanke
         </motion.h1>
 
-        {/* ── Phase 2: Welcome pop ── */}
+        {/* ── Phase 2: Title pop ── */}
         <motion.p
           {...pop(showWelcome)}
           style={{
-            position: 'absolute', left: 110, top: 614, width: 806,
-            fontFamily: GRENZE, fontSize: 41, fontWeight: 300,
-            lineHeight: '41px', letterSpacing: 0, color: '#606C78',
+            position: 'absolute', left: 110, top: 722, width: 806,
+            fontFamily: HELV, fontSize: 20, fontWeight: 400,
+            lineHeight: '20px', letterSpacing: '0.13em', textTransform: 'uppercase', color: '#606C78',
             margin: 0, zIndex: 6,
           }}
         >
-          WELCOME.
+          Product Experience Designer
         </motion.p>
+
+        {/* ── Orange strip + taglines ── */}
+        <motion.div
+          {...pop(showWelcome)}
+          style={{
+            position: 'absolute', left: 110, top: 770, zIndex: 6,
+            display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 12,
+          }}
+        >
+          <div style={{ width: 7, height: 52, background: HERO_ACCENT, borderRadius: 2, flexShrink: 0, marginTop: 2 }} />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <span style={{ fontFamily: HELV, fontSize: 17, fontWeight: 400, color: '#606C78', lineHeight: 1.4, letterSpacing: '0.01em' }}>
+              From whiteboard to shippable products.
+            </span>
+            <span style={{ fontFamily: HELV, fontSize: 17, fontWeight: 400, color: '#606C78', lineHeight: 1.4, letterSpacing: '0.01em' }}>
+              B2B SaaS. No code + AI &amp; Agentic development.
+            </span>
+          </div>
+        </motion.div>
 
         {/* ── Phase 3: Right section (after Welcome) — each element pops in ── */}
 
@@ -1389,34 +1423,15 @@ function HeroSection() {
           width: 449, height: 449,
           zIndex: 1, pointerEvents: 'none',
         }}>
-          {/* Float + glow wrapper */}
           <motion.div
             animate={{ y: [0, -16, 0] }}
             transition={{ repeat: Infinity, duration: 4.2, ease: 'easeInOut' }}
-            style={{
-              width: '100%', height: '100%',
-              borderRadius: '50%',
-              boxShadow: '0 0 72px 28px rgba(255, 74, 28, 0.28)',
-            }}
+            style={{ width: '100%', height: '100%', borderRadius: '50%', boxShadow: '0 0 72px 28px rgba(255, 74, 28, 0.28)' }}
           >
-            {/* Actual blob with pixel dissolve */}
-            <div style={{
-              width: '100%', height: '100%',
-              borderRadius: '50%',
-              background: HERO_ACCENT,
-              overflow: 'hidden',
-              position: 'relative',
-            }}>
-              <div style={{
-                position: 'absolute', inset: 0,
-                display: 'grid',
-                gridTemplateColumns: `repeat(${BLOB_PIXEL_COLS}, 1fr)`,
-                gridTemplateRows: `repeat(${BLOB_PIXEL_ROWS}, 1fr)`,
-                pointerEvents: 'none', zIndex: 2,
-              }}>
+            <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: HERO_ACCENT, overflow: 'hidden', position: 'relative' }}>
+              <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: `repeat(${BLOB_PIXEL_COLS}, 1fr)`, gridTemplateRows: `repeat(${BLOB_PIXEL_ROWS}, 1fr)`, pointerEvents: 'none', zIndex: 2 }}>
                 {BLOB_PIXEL_DELAYS.map((d, i) => (
-                  <motion.div key={i}
-                    style={{ background: '#ffffff' }}
+                  <motion.div key={i} style={{ background: '#F4F3EF' }}
                     initial={{ opacity: 1 }}
                     animate={showRight ? { opacity: 0 } : { opacity: 1 }}
                     transition={{ duration: 0.30, delay: d + 0.2 }}
@@ -1427,6 +1442,68 @@ function HeroSection() {
           </motion.div>
         </motion.div>
 
+        {/* ── Orbital System — blob is the sun ── */}
+        <motion.div {...pop(showRight, 0.20)} style={{ position: 'absolute', left: 1162, top: 523, zIndex: 3, pointerEvents: 'none' }}>
+            {/* Orbital rings */}
+            {[265, 370, 465].map(r => (
+              <div key={r} style={{ position: 'absolute', width: r * 2, height: r * 2, top: -r, left: -r, borderRadius: '50%', border: '1px solid #E9DFDC' }} />
+            ))}
+
+            {/* Planet 1 — UX Design · r=265 · 7s */}
+            <motion.div
+              initial={{ rotate: 45 }} animate={{ rotate: 405 }}
+              transition={{ duration: 7, repeat: Infinity, ease: 'linear' }}
+              style={{ position: 'absolute', width: 530, height: 530, top: -265, left: -265, borderRadius: '50%' }}
+            >
+              <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)' }}>
+                <motion.div
+                  initial={{ rotate: -45 }} animate={{ rotate: -405 }}
+                  transition={{ duration: 7, repeat: Infinity, ease: 'linear' }}
+                  style={{ background: HERO_ACCENT, borderRadius: 24, padding: '8px 16px', display: 'flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap', boxShadow: '0 4px 16px rgba(255,74,28,0.3)' }}
+                >
+                  <span style={{ width: 6, height: 6, background: '#fff', borderRadius: '50%', flexShrink: 0 }} />
+                  <span style={{ fontFamily: SPACE_MONO, fontSize: 12, color: '#fff', letterSpacing: '0.08em', textTransform: 'uppercase' }}>UX Design</span>
+                </motion.div>
+              </div>
+            </motion.div>
+
+            {/* Planet 2 — Creative Tech · r=370 · 13s */}
+            <motion.div
+              initial={{ rotate: 170 }} animate={{ rotate: 530 }}
+              transition={{ duration: 13, repeat: Infinity, ease: 'linear' }}
+              style={{ position: 'absolute', width: 740, height: 740, top: -370, left: -370, borderRadius: '50%' }}
+            >
+              <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)' }}>
+                <motion.div
+                  initial={{ rotate: -170 }} animate={{ rotate: -530 }}
+                  transition={{ duration: 13, repeat: Infinity, ease: 'linear' }}
+                  style={{ background: 'rgba(26,32,40,0.92)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', border: '0.8px solid rgba(255,74,28,0.3)', borderRadius: 24, padding: '8px 16px', display: 'flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap' }}
+                >
+                  <span style={{ width: 6, height: 6, background: HERO_ACCENT, borderRadius: '50%', flexShrink: 0 }} />
+                  <span style={{ fontFamily: SPACE_MONO, fontSize: 12, color: '#EDF0F4', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Creative Tech</span>
+                </motion.div>
+              </div>
+            </motion.div>
+
+            {/* Planet 3 — Product Strategy · r=465 · 20s */}
+            <motion.div
+              initial={{ rotate: 285 }} animate={{ rotate: 645 }}
+              transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+              style={{ position: 'absolute', width: 930, height: 930, top: -465, left: -465, borderRadius: '50%' }}
+            >
+              <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)' }}>
+                <motion.div
+                  initial={{ rotate: -285 }} animate={{ rotate: -645 }}
+                  transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+                  style={{ background: 'rgba(26,32,40,0.92)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', border: '0.8px solid rgba(255,74,28,0.3)', borderRadius: 24, padding: '8px 16px', display: 'flex', alignItems: 'center', gap: 7, whiteSpace: 'nowrap' }}
+                >
+                  <span style={{ width: 6, height: 6, background: HERO_ACCENT, borderRadius: '50%', flexShrink: 0 }} />
+                  <span style={{ fontFamily: SPACE_MONO, fontSize: 12, color: '#EDF0F4', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Product Strategy</span>
+                </motion.div>
+              </div>
+            </motion.div>
+          </motion.div>
+
         {/* Crosshatch grid — z:2 */}
         <motion.div {...pop(showRight, 0.06)} aria-hidden style={{
           position: 'absolute', left: 803, top: 164, width: 718, height: 718,
@@ -1435,49 +1512,37 @@ function HeroSection() {
         }} />
 
         {/* ME illustration — z:4 */}
-        <motion.img {...pop(showRight, 0.12)}
-          src="/hero/me.png" alt="Onkar"
-          style={{
-            position: 'absolute', left: 919, top: 164,
-            width: 573, height: 742,
-            objectFit: 'cover', objectPosition: 'top center', zIndex: 4,
-          }}
-        />
+        <motion.div
+          animate={{ y: [0, -10, 0] }}
+          transition={{ repeat: Infinity, duration: 4.0, ease: 'easeInOut', delay: 0.8 }}
+          style={{ position: 'absolute', left: 961, top: 223, width: 402, height: 519, zIndex: 4 }}
+        >
+          <motion.img {...pop(showRight, 0.12)}
+            src="/hero/me-avatar.png" alt="Onkar"
+            style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center bottom' }}
+          />
+        </motion.div>
 
-        {/* Card 1: Roles — floats offset from blob */}
-        <motion.div {...pop(showRight, 0.20)} style={{
-          position: 'absolute', top: 270, left: 784, zIndex: 5,
-        }}>
+        {/* Card 1: Roles */}
+        <motion.div {...pop(showRight, 0.20)} style={{ position: 'absolute', top: 270, left: 784, zIndex: 5 }}>
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ repeat: Infinity, duration: 3.6, ease: 'easeInOut', delay: 0.6 }}
-            style={{
-              background: 'rgba(233,233,233,0.55)', backdropFilter: 'blur(12px)',
-              WebkitBackdropFilter: 'blur(12px)', border: '0.8px solid #dbdbdb',
-              borderRadius: 12, padding: '20px 20px 22px',
-              display: 'inline-flex', flexDirection: 'column', gap: 12,
-            }}
+            style={{ background: 'rgba(233,233,233,0.55)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', border: '0.8px solid #dbdbdb', borderRadius: 12, padding: '20px 34px 22px', display: 'inline-flex', flexDirection: 'column', gap: 12 }}
           >
             <img src="/icons/figma-icon.png" alt="Design" style={{ width: 56, height: 56, objectFit: 'contain' }} />
             <p style={{ fontFamily: SPACE_MONO, fontSize: 15, color: '#1A2028', margin: 0, lineHeight: 1.5, whiteSpace: 'nowrap' }}>
-              Product Designer.<br />Researcher.<br />3D artist.<br />Mechanical Engineer.
+              Product Designer.<br />Researcher.<br />Data + 3D Visualizer.<br />Concept Artist.
             </p>
           </motion.div>
         </motion.div>
 
-        {/* Card 2: Education — behind image */}
-        <motion.div {...pop(showRight, 0.30)} style={{
-          position: 'absolute', top: 145, left: 1223, zIndex: 3,
-        }}>
+        {/* Card 2: Education */}
+        <motion.div {...pop(showRight, 0.30)} style={{ position: 'absolute', top: 145, left: 1223, zIndex: 3 }}>
           <motion.div
             animate={{ y: [0, -8, 0] }}
             transition={{ repeat: Infinity, duration: 4.8, ease: 'easeInOut', delay: 1.4 }}
-            style={{
-              background: 'rgba(233,233,233,0.55)', backdropFilter: 'blur(12px)',
-              WebkitBackdropFilter: 'blur(12px)', border: '0.8px solid #dbdbdb',
-              borderRadius: 12, padding: '20px 20px 22px',
-              display: 'inline-flex', flexDirection: 'column', gap: 12,
-            }}
+            style={{ background: 'rgba(233,233,233,0.55)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', border: '0.8px solid #dbdbdb', borderRadius: 12, padding: '20px 34px 22px', display: 'inline-flex', flexDirection: 'column', gap: 12 }}
           >
             <img src="/icons/graduated.png" alt="Graduated" style={{ width: 56, height: 56, objectFit: 'contain' }} />
             <p style={{ fontFamily: SPACE_MONO, fontSize: 14, color: '#1A2028', margin: 0, lineHeight: 1.65, whiteSpace: 'nowrap' }}>
@@ -1486,19 +1551,12 @@ function HeroSection() {
           </motion.div>
         </motion.div>
 
-        {/* Card 3: Tech — fastest, furthest out of phase */}
-        <motion.div {...pop(showRight, 0.40)} style={{
-          position: 'absolute', top: 587, left: 890, zIndex: 5,
-        }}>
+        {/* Card 3: Tech */}
+        <motion.div {...pop(showRight, 0.40)} style={{ position: 'absolute', top: 587, left: 890, zIndex: 5 }}>
           <motion.div
             animate={{ y: [0, -11, 0] }}
             transition={{ repeat: Infinity, duration: 3.2, ease: 'easeInOut', delay: 2.1 }}
-            style={{
-              background: 'rgba(233,233,233,0.55)', backdropFilter: 'blur(12px)',
-              WebkitBackdropFilter: 'blur(12px)', border: '0.8px solid #dbdbdb',
-              borderRadius: 12, padding: '20px 20px 22px',
-              display: 'inline-flex', flexDirection: 'column', gap: 12,
-            }}
+            style={{ background: 'rgba(233,233,233,0.55)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', border: '0.8px solid #dbdbdb', borderRadius: 12, padding: '20px 34px 22px', display: 'inline-flex', flexDirection: 'column', gap: 12 }}
           >
             <img src="/icons/creative-tech.png" alt="Creative Tech" style={{ width: 56, height: 56, objectFit: 'contain' }} />
             <p style={{ fontFamily: SPACE_MONO, fontSize: 15, color: '#1A2028', margin: 0, lineHeight: 1.5, whiteSpace: 'nowrap' }}>
@@ -2937,7 +2995,7 @@ export default function Home() {
         crossOrigin="anonymous"
       />
       <link
-        href="https://fonts.googleapis.com/css2?family=Allura&family=DynaPuff:wght@400;500;700&family=Glory:wght@700&family=Quicksand:wght@400;500;600&family=Felipa&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Allura&family=Bree+Serif&family=DynaPuff:wght@400;500;700&family=Glory:wght@700&family=Quicksand:wght@400;500;600&family=Felipa&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
       <style>{`
@@ -3053,7 +3111,7 @@ export default function Home() {
             }} />
             <WorkSubSection kicker="UX Case Studies" title="Digital Design" index="01/" dark={true}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
-                {projects.map((project, i) => (
+                {projects.slice(0, 4).map((project, i) => (
                   <CaseStudyRow key={project.slug} project={project} index={i} animDelay={i * 0.08} glass={true} />
                 ))}
               </div>

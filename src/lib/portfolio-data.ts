@@ -101,6 +101,53 @@ export const projects: Project[] = [
       '/case-studies/deck-up/deckup-dashboard.png',
     ],
   },
+  {
+    slug: 'indigo-go-next',
+    directPath: 'https://www.behance.net/gallery/149525913/IndiGo-Go-Next-Experience-Design',
+    banner: '/behance/behance-05.png',
+    company: 'IndiGo Airlines',
+    year: '2020',
+    title: 'IndiGo Go Next Experience Design',
+    description:
+      'End-to-end experience redesign for IndiGo\'s Go Next premium service — covering booking flows, in-flight service touchpoints, and post-journey communication.',
+    tags: ['Service Design', 'Travel', 'UX Research', 'Experience Strategy'],
+    metrics: [
+      { v: '↑ NPS', l: 'Premium satisfaction' },
+      { v: '2X',    l: 'Booking conversion' },
+    ],
+  },
+  {
+    slug: 'financial-inclusion',
+    directPath: 'https://www.behance.net/gallery/153941575/Designing-for-last-mile-reach-financial-inclusion',
+    banner: '/behance/behance-02.png',
+    company: 'Social Impact Study',
+    year: '2020',
+    title: 'Designing for Last Mile Reach — Financial Inclusion',
+    description:
+      'Bridging the gap between digital banking and underserved communities — research-led design for accessible financial services at scale.',
+    tags: ['Financial Inclusion', 'Service Design', 'UX Research', 'Social Impact'],
+    metrics: [
+      { v: '↑ Access', l: 'Rural reach' },
+      { v: '↓ Drop-off', l: 'Onboarding' },
+    ],
+    extraImages: ['/behance/behance-06.png', '/behance/behance-07.png'],
+  },
+  {
+    slug: 'better-experience-redesign',
+    directPath: 'https://www.behance.net/gallery/88634913/Delivering-Better-Experience-A-REDESIGN',
+    banner: '/behance/behance-03.png',
+    company: 'Redesign Study',
+    year: '2020',
+    title: 'Delivering Better Experience — A Redesign',
+    description:
+      'A comprehensive UX redesign study — auditing pain points, restructuring information architecture, and elevating visual design for improved user outcomes.',
+    tags: ['UX Redesign', 'Visual Design', 'IA', 'Interaction Design'],
+    metrics: [
+      { v: '↑ Usability', l: 'Task success' },
+      { v: '↓ Friction', l: 'Error rate' },
+    ],
+    extraImages: ['/behance/behance-07.png', '/behance/behance-08.png'],
+  },
 ]
 
 // ─── Arch + industrial projects ─────────────────────────────────────────────────
